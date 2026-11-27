@@ -1,0 +1,6 @@
+# AGENTS — SigmaOS-process-manager
+
+- `#![forbid(unsafe_code)]`.
+- Keep ProcessManager state in-memory only — no I/O in lib.rs.
+- 6+ AAA tests minimum.
+- Max restarts must be enforced before incrementing restart_count.
