@@ -229,4 +229,27 @@ mod tests {
         let state = pm.report_exit("svc-e", 0).unwrap();
         assert_eq!(state, ProcessState::Running);
     }
+
+    // Arrange: manager with registered process, start and report non-zero exit twice
+    // Act: restart_count("svc-f")
+    // Assert: returns 2
+    #[test]
+    fn test_restart_count_increments_on_failure_aaa() {
+        let mut pm = ProcessManager::new();
+        pm.register(spec("svc-f", RestartPolicy::OnFailure, 5)).unwrap();
+        pm.start("svc-f").unwrap();
+        pm.report_exit("svc-f", 1).unwrap();
+        pm.report_exit("svc-f", 2).unwrap();
+        assert_eq!(pm.restart_count("svc-f").unwrap(), 2);
+    }
+
+    // Arrange: empty process manager
+    // Act: query state and start unknown process
+    // Assert: returns NotFound error
+    #[test]
+    fn test_unknown_process_returns_not_found_aaa() {
+        let mut pm = ProcessManager::new();
+        assert!(matches!(pm.state("missing"), Err(PmError::NotFound(_))));
+        assert!(matches!(pm.start("missing"), Err(PmError::NotFound(_))));
+    }
 }
