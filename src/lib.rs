@@ -40,7 +40,7 @@ pub struct ProcessSpec {
 }
 
 /// Runtime record for a supervised process.
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ProcessRecord {
     pub spec: ProcessSpec,
     pub state: ProcessState,
@@ -142,6 +142,21 @@ impl ProcessManager {
         self.processes
             .get_mut(name)
             .ok_or_else(|| PmError::NotFound(name.to_string()))
+    }
+
+    /// All registered process records, ordered by name for deterministic output.
+    pub fn records(&self) -> Vec<ProcessRecord> {
+        let mut v: Vec<ProcessRecord> = self.processes.values().cloned().collect();
+        v.sort_by(|a, b| a.spec.name.cmp(&b.spec.name));
+        v
+    }
+
+    /// Replace all records (used to restore persisted state).
+    pub fn restore(&mut self, records: Vec<ProcessRecord>) {
+        self.processes.clear();
+        for rec in records {
+            self.processes.insert(rec.spec.name.clone(), rec);
+        }
     }
 }
 
