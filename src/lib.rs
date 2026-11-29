@@ -165,7 +165,8 @@ mod tests {
     #[test]
     fn test_on_failure_restarts_on_nonzero_exit_aaa() {
         let mut pm = ProcessManager::new();
-        pm.register(spec("svc-a", RestartPolicy::OnFailure, 3)).unwrap();
+        pm.register(spec("svc-a", RestartPolicy::OnFailure, 3))
+            .unwrap();
         pm.start("svc-a").unwrap();
         let state = pm.report_exit("svc-a", 1).unwrap();
         assert_eq!(state, ProcessState::Running);
@@ -190,7 +191,8 @@ mod tests {
     #[test]
     fn test_max_restarts_exceeded_returns_error_aaa() {
         let mut pm = ProcessManager::new();
-        pm.register(spec("svc-c", RestartPolicy::OnFailure, 1)).unwrap();
+        pm.register(spec("svc-c", RestartPolicy::OnFailure, 1))
+            .unwrap();
         pm.start("svc-c").unwrap();
         pm.report_exit("svc-c", 1).unwrap(); // first restart
         let err = pm.report_exit("svc-c", 1).unwrap_err();
@@ -204,7 +206,9 @@ mod tests {
     fn test_duplicate_registration_rejected_aaa() {
         let mut pm = ProcessManager::new();
         pm.register(spec("svc-d", RestartPolicy::Never, 0)).unwrap();
-        let err = pm.register(spec("svc-d", RestartPolicy::Never, 0)).unwrap_err();
+        let err = pm
+            .register(spec("svc-d", RestartPolicy::Never, 0))
+            .unwrap_err();
         assert_eq!(err, PmError::Duplicate("svc-d".to_string()));
     }
 
@@ -224,7 +228,8 @@ mod tests {
     #[test]
     fn test_always_policy_restarts_on_zero_exit_aaa() {
         let mut pm = ProcessManager::new();
-        pm.register(spec("svc-e", RestartPolicy::Always, 10)).unwrap();
+        pm.register(spec("svc-e", RestartPolicy::Always, 10))
+            .unwrap();
         pm.start("svc-e").unwrap();
         let state = pm.report_exit("svc-e", 0).unwrap();
         assert_eq!(state, ProcessState::Running);
@@ -236,7 +241,8 @@ mod tests {
     #[test]
     fn test_restart_count_increments_on_failure_aaa() {
         let mut pm = ProcessManager::new();
-        pm.register(spec("svc-f", RestartPolicy::OnFailure, 5)).unwrap();
+        pm.register(spec("svc-f", RestartPolicy::OnFailure, 5))
+            .unwrap();
         pm.start("svc-f").unwrap();
         pm.report_exit("svc-f", 1).unwrap();
         pm.report_exit("svc-f", 2).unwrap();
