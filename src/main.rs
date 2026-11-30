@@ -13,7 +13,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -23,7 +25,9 @@ fn state_path() -> PathBuf {
 fn load() -> ProcessManager {
     let mut pm = ProcessManager::new();
     if let Ok(text) = fs::read_to_string(state_path()) {
-        if let Ok(records) = serde_json::from_str::<Vec<sigmaos_process_manager::ProcessRecord>>(&text) {
+        if let Ok(records) =
+            serde_json::from_str::<Vec<sigmaos_process_manager::ProcessRecord>>(&text)
+        {
             pm.restore(records);
         }
     }
@@ -88,7 +92,10 @@ fn main() {
             "register" => {
                 // sigma-pm register <name> <cmd> [args...] [--policy P] [--max N]
                 if args.len() < 3 {
-                    return Err("usage: sigma-pm register <name> <cmd> [args...] [--policy P] [--max N]".into());
+                    return Err(
+                        "usage: sigma-pm register <name> <cmd> [args...] [--policy P] [--max N]"
+                            .into(),
+                    );
                 }
                 let name = args[1].clone();
                 let command = args[2].clone();
@@ -110,7 +117,9 @@ fn main() {
                             if i >= args.len() {
                                 return Err("--max requires a value".into());
                             }
-                            max_restarts = args[i].parse().map_err(|_| "invalid --max value".to_string())?;
+                            max_restarts = args[i]
+                                .parse()
+                                .map_err(|_| "invalid --max value".to_string())?;
                         }
                         other => positional.push(other.to_string()),
                     }
@@ -147,16 +156,34 @@ fn main() {
                 if args.len() != 3 {
                     return Err("usage: sigma-pm exit <name> <code>".into());
                 }
-                let code: i32 = args[2].parse().map_err(|_| "invalid exit code".to_string())?;
+                let code: i32 = args[2]
+                    .parse()
+                    .map_err(|_| "invalid exit code".to_string())?;
                 let state = pm.report_exit(&args[1], code).map_err(|e| e.to_string())?;
                 save(&pm)?;
                 println!("{} -> {:?}", args[1], state);
             }
             "status-all" => {
                 let records = pm.records();
-                let running = records.iter().filter(|r| matches!(r.state, sigmaos_process_manager::ProcessState::Running)).count();
-                let failed = records.iter().filter(|r| matches!(r.state, sigmaos_process_manager::ProcessState::Failed { .. })).count();
-                println!("total={} running={} failed={}", records.len(), running, failed);
+                let running = records
+                    .iter()
+                    .filter(|r| matches!(r.state, sigmaos_process_manager::ProcessState::Running))
+                    .count();
+                let failed = records
+                    .iter()
+                    .filter(|r| {
+                        matches!(
+                            r.state,
+                            sigmaos_process_manager::ProcessState::Failed { .. }
+                        )
+                    })
+                    .count();
+                println!(
+                    "total={} running={} failed={}",
+                    records.len(),
+                    running,
+                    failed
+                );
             }
             other => return Err(format!("unknown command: {other}")),
         }
