@@ -1,6 +1,6 @@
 ---
 name: sigmaos-process-manager-maintenance
-description: Maintain SigmaOS-process-manager (system): Process lifecycle supervision with restart policies
+description: "Maintain SigmaOS-process-manager (system): Process lifecycle supervision with restart policies"
 ---
 
 # SigmaOS-process-manager Maintenance & Parity Skill
