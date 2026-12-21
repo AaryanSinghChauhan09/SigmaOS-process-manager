@@ -4,7 +4,7 @@ Process lifecycle supervision with restart policies
 
 ## Overview
 
-`SigmaOS-process-manager` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-process-manager` — Process lifecycle supervision with restart policies. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
