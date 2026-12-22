@@ -3,7 +3,7 @@ name = "sigmaos_process_manager"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS Process Manager — process lifecycle supervision with restart policies and health tracking"
+description = "Process lifecycle supervision with restart policies"
 
 [lib]
 path = "src/lib.rs"
