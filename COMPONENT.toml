@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-process-manager"
 version = "0.1.0"
-category = "system"
+category = "System Services"
 description = "Process lifecycle supervision with restart policies"
 maintainer = "AaryanSinghChauhan09"
 language = "rust"
