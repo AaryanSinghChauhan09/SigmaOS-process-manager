@@ -1,5 +1,5 @@
 [component]
-name = "process-manager"
+name = "SigmaOS-process-manager"
 version = "0.1.0"
 category = "system"
 description = "Process lifecycle supervision with restart policies"
